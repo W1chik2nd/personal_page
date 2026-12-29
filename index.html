@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="郑维则（Weize Zheng）的双语个人网站：计算机科学、嵌入式 AI、计算机视觉与软件工程。"
+      content="郑维则（Weize Zheng）的双语个人网站：计算机科学、机器学习研究、嵌入式 AI 与软件工程。"
     />
     <meta name="theme-color" content="#ffffff" />
     <title>郑维则 · Weize Zheng</title>
@@ -26,12 +26,13 @@
               ? "zh"
               : "en";
 
+        document.documentElement.classList.add("js");
         document.documentElement.dataset.theme = theme;
         document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261228c" />
+    <script src="./app.js?v=20261228c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
@@ -44,6 +45,7 @@
       <nav class="nav-links" aria-label="Page sections">
         <a href="#profile" data-i18n="navProfile">简介</a>
         <a href="#education" data-i18n="navEducation">教育</a>
+        <a href="#research" data-i18n="navResearch">研究</a>
         <a href="#experience" data-i18n="navExperience">经历</a>
         <a href="#projects" data-i18n="navProjects">项目</a>
         <a href="#contact" data-i18n="navContact">联系</a>
@@ -105,8 +107,8 @@
           <div class="hero-title-wrap">
             <p class="hero-index reveal" aria-hidden="true">01</p>
             <h1 id="hero-title" class="hero-title reveal">
-              <span data-i18n="firstName">维则</span>
-              <span data-i18n="lastName">郑</span>
+              <span class="mask"><span data-i18n="firstName">郑</span></span>
+              <span class="mask"><span data-i18n="lastName">维则</span></span>
             </h1>
             <p class="hero-roman reveal">Weize Zheng</p>
           </div>
@@ -134,6 +136,7 @@
 
         <div class="hero-orbit" aria-hidden="true">
           <span class="orbit-ring"></span>
+          <span class="orbit-inner"></span>
           <span class="orbit-dot"></span>
           <span class="orbit-label">CS · AI · 26</span>
         </div>
@@ -147,13 +150,14 @@
 
         <div class="profile-content">
           <p class="eyebrow reveal" data-i18n="profileEyebrow">关于我</p>
-          <h2 id="profile-title" class="profile-title reveal" data-i18n="profileTitle">
+          <h2 id="profile-title" class="profile-title reveal" data-i18n="profileTitle" data-split>
             在代码、硬件与真实世界之间，寻找最清晰的解法。
           </h2>
           <div class="profile-copy reveal">
-            <p data-i18n="profileBody">
-              我目前就读于利兹大学计算机科学专业。我的实践横跨 ARM 嵌入式平台上的实时目标跟踪、AI
-              语音识别原型，以及全栈航班预订系统。我喜欢把问题拆开、把团队组织起来，再让方案稳定地运行。
+            <p data-i18n="profileBody" data-lit>
+              我目前就读于利兹大学计算机科学专业，将于 2027 年 9 月前往纽约大学坦登工程学院攻读计算机科学硕士。我的研究关注上下文老虎机在短视频冷启动中的早期探索偏差，相关论文已被
+              DAML 2026 录用。在工程方面，我做过昇腾 NPU 上的 PyTorch API 兼容性评估、ARM
+              嵌入式平台上的目标检测与跟踪，并带队完成了航班预订系统。我喜欢把问题拆开、把团队组织起来，再让方案稳定地运行。
             </p>
             <div class="profile-facts" aria-label="Profile facts">
               <div>
@@ -177,12 +181,35 @@
         <div class="education-lead reveal">
           <span class="section-number">03</span>
           <p class="eyebrow" data-i18n="educationEyebrow">教育背景</p>
-          <h2 id="education-title" data-i18n="educationTitle">持续学习，持续构建。</h2>
+          <h2 id="education-title" data-i18n="educationTitle" data-split>持续学习，持续构建。</h2>
         </div>
 
         <div class="education-body">
           <article class="education-record reveal">
-            <div class="record-date">2023—<span data-i18n="present">至今</span></div>
+            <div class="record-date">2027—2029</div>
+            <div>
+              <div class="record-school">
+                <h3 data-i18n="nyu">纽约大学</h3>
+                <a
+                  class="university-identity"
+                  href="https://www.nyu.edu/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="New York University official website"
+                >
+                  <img src="./assets/nyu-mark.svg?v=20261228c" alt="" />
+                  <span>New York<br />University</span>
+                </a>
+              </div>
+              <p data-i18n="nyuDegree">计算机科学理学硕士 · 坦登工程学院</p>
+              <p class="record-note" data-i18n="nyuNote">
+                已录取 · 2027 年 9 月入学 · 择优奖学金每年 16,000 美元
+              </p>
+            </div>
+          </article>
+
+          <article class="education-record reveal">
+            <div class="record-date">2023—2027</div>
             <div>
               <div class="record-school">
                 <h3 data-i18n="leeds">利兹大学</h3>
@@ -198,7 +225,7 @@
                 </a>
               </div>
               <p data-i18n="degree">计算机科学理学学士</p>
-              <p class="record-note" data-i18n="gpa">预计均分 70 / 100 · 一等学位</p>
+              <p class="record-note" data-i18n="gpa">预计 2027 年 7 月毕业 · 预计均分 70 / 100 · 一等学位</p>
             </div>
           </article>
 
@@ -206,7 +233,7 @@
             <span data-i18n="courseLabel">课程选择</span>
             <p data-i18n="courseList">
               数据结构 · 算法 · 离散数学 · 操作系统 · 计算机体系结构 · 并行计算 · 软件工程 ·
-              程序设计（C、Python、Kotlin）· 计算机图形 · 高性能计算 · 神经网络与深度学习
+              程序设计（C、Python、Kotlin）· 计算机图形 · 高性能计算 · 神经网络与深度学习 · 计算机科学理论基础
             </p>
           </div>
 
@@ -216,24 +243,43 @@
               <li>Python</li>
               <li>C / C++</li>
               <li>Kotlin</li>
+              <li>TypeScript</li>
               <li>JavaScript</li>
+              <li>HTML / CSS</li>
+              <li>MATLAB</li>
+              <li>PyTorch</li>
+              <li>YOLO</li>
+              <li>Ktor</li>
+              <li>React</li>
               <li>Node.js</li>
               <li>PostgreSQL</li>
+              <li>SQLite</li>
               <li>Git</li>
               <li>Linux</li>
-              <li>MATLAB</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <section class="research section" id="research" aria-labelledby="research-title">
         <div class="section-heading reveal">
           <div>
             <span class="section-number">04</span>
+            <p class="eyebrow" data-i18n="researchEyebrow">学术研究</p>
+          </div>
+          <h2 id="research-title" data-i18n="researchTitle" data-split>研究与论文</h2>
+        </div>
+
+        <div class="timeline" id="researchTimeline"></div>
+      </section>
+
+      <section class="experience section" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-number">05</span>
             <p class="eyebrow" data-i18n="experienceEyebrow">实践轨迹</p>
           </div>
-          <h2 id="experience-title" data-i18n="experienceTitle">工作与指导经历</h2>
+          <h2 id="experience-title" data-i18n="experienceTitle" data-split>工作与指导经历</h2>
         </div>
 
         <div class="timeline" id="experienceTimeline"></div>
@@ -242,10 +288,10 @@
       <section class="projects section" id="projects" aria-labelledby="projects-title">
         <div class="section-heading reveal">
           <div>
-            <span class="section-number">05</span>
+            <span class="section-number">06</span>
             <p class="eyebrow" data-i18n="projectsEyebrow">选定作品</p>
           </div>
-          <h2 id="projects-title" data-i18n="projectsTitle">项目与构建</h2>
+          <h2 id="projects-title" data-i18n="projectsTitle" data-split>项目与构建</h2>
         </div>
 
         <div class="timeline project-list" id="projectTimeline"></div>
@@ -253,13 +299,13 @@
 
       <section class="contact section" id="contact" aria-labelledby="contact-title">
         <div class="contact-side reveal">
-          <span class="section-number">06</span>
+          <span class="section-number">07</span>
           <span data-i18n="contactAside">下一次对话，<br />可以从这里开始。</span>
         </div>
 
         <div class="contact-main">
           <p class="eyebrow reveal" data-i18n="contactEyebrow">联系</p>
-          <h2 id="contact-title" class="reveal" data-i18n="contactTitle">一起做点有用的东西。</h2>
+          <h2 id="contact-title" class="reveal" data-i18n="contactTitle" data-split>一起做点有用的东西。</h2>
           <a class="email-link reveal" href="mailto:zhengweize2017@outlook.com">
             zhengweize2017<br class="email-break" />@outlook.com
             <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -268,7 +314,7 @@
           </a>
 
           <div class="contact-actions reveal">
-            <a class="download-link" href="./assets/CV_cn.docx" download data-resume-link>
+            <a class="download-link" href="./assets/Weize_Zheng_CV_CN.pdf" download data-resume-link>
               <span data-i18n="downloadCv">下载中文简历</span>
               <span aria-hidden="true">↓</span>
             </a>
