@@ -11,6 +11,7 @@
   --body: "Avenir Next", Avenir, "PingFang SC", "Hiragino Sans GB", sans-serif;
   --page-x: clamp(1.25rem, 4.8vw, 5.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-long: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="dark"] {
@@ -263,7 +264,7 @@ html[data-theme="dark"] .theme-icon--sun {
   line-height: 0.78;
 }
 
-.hero-title span:last-child {
+.hero-title > span:last-child {
   align-self: flex-end;
 }
 
@@ -303,7 +304,6 @@ html[lang="en"] .hero-roman {
   align-content: end;
   gap: 1rem;
   padding-top: 1.4rem;
-  border-top: 1px solid var(--ink);
 }
 
 .hero-interests {
@@ -398,6 +398,26 @@ html[lang="en"] .hero-roman {
   transform-origin: calc(clamp(16rem, 34vw, 33rem) / 2) center;
 }
 
+.orbit-inner {
+  position: absolute;
+  inset: 24%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  animation: orbit-inner 28s linear infinite reverse;
+}
+
+.orbit-inner::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--ink);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
 .orbit-label {
   position: absolute;
   right: 18%;
@@ -410,6 +430,12 @@ html[lang="en"] .hero-roman {
 @keyframes orbit {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbit-inner {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -536,16 +562,11 @@ html[lang="en"] .hero-roman {
   line-height: 0.95;
 }
 
-.timeline {
-  border-top: 1px solid var(--ink);
-}
-
 .timeline-item {
   position: relative;
   display: grid;
   gap: 1.25rem;
   padding: 2rem 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .timeline-meta {
@@ -570,6 +591,15 @@ html[lang="en"] .hero-roman {
 .timeline-main > p {
   margin: 0.6rem 0 0;
   color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.timeline-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--signal);
   font-size: 0.8rem;
   letter-spacing: 0.05em;
 }
@@ -626,7 +656,9 @@ html[lang="en"] .hero-roman {
   cursor: pointer;
   transition:
     border-color 220ms ease,
-    transform 400ms var(--ease);
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 500ms var(--ease);
 }
 
 .timeline-toggle::before,
@@ -703,7 +735,6 @@ html[lang="en"] .hero-roman {
   display: grid;
   gap: 1.25rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--ink);
 }
 
 .record-date {
@@ -718,6 +749,7 @@ html[lang="en"] .hero-roman {
   font-size: clamp(1.9rem, 4vw, 3.4rem);
   font-weight: 400;
   letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .education-record p {
@@ -734,7 +766,6 @@ html[lang="en"] .hero-roman {
   display: grid;
   gap: 1rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
 }
 
 .course-field > span,
@@ -812,7 +843,6 @@ html[lang="en"] .hero-roman {
   gap: 1rem;
   margin-top: 2rem;
   padding-bottom: 1.2rem;
-  border-bottom: 1px solid var(--ink);
   font-family: var(--display);
   font-size: clamp(1.65rem, 5.5vw, 5rem);
   letter-spacing: -0.05em;
@@ -878,64 +908,393 @@ footer {
   text-transform: uppercase;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 800ms var(--ease),
-    transform 800ms var(--ease);
+/* ---------- Motion ---------- */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 2px;
+  background: var(--signal);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
-.reveal.is-visible {
+.js .reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 900ms var(--ease) var(--delay, 0ms),
+    transform 1100ms var(--ease-long) var(--delay, 0ms);
+}
+
+.js .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+/* These blocks stay in place and animate their parts instead. */
+.js .hero-title.reveal,
+.js .profile-title.reveal,
+.js .contact-main h2.reveal,
+.js .section-heading.reveal,
+.js .education-lead.reveal,
+.js .timeline-item.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Text rising out of a mask */
+.mask,
+.token {
+  display: inline-block;
+  clip-path: inset(-0.15em -0.3em -0.28em -0.3em);
+}
+
+.mask > span,
+.token-inner {
+  display: inline-block;
+}
+
+.js .hero-title .mask > span {
+  transform: translateY(1.4em) rotate(5deg);
+  transform-origin: left bottom;
+  transition: transform 1500ms var(--ease-long) 120ms;
+}
+
+.js .hero-title .mask + .mask > span {
+  transition-delay: 240ms;
+}
+
+.js .token-inner {
+  transform: translateY(1.4em) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1200ms var(--ease-long) calc(var(--i) * 45ms);
+}
+
+.js .hero-title.is-visible .mask > span,
+.js .is-visible .token-inner {
+  transform: none;
+}
+
+/* Hairlines drawn from the left */
+.hero-intro,
+.education-record,
+.course-field,
+.skills-field,
+.email-link {
+  position: relative;
+}
+
+.hero-intro::before,
+.education-record::before,
+.course-field::before,
+.skills-field::before,
+.email-link::after,
+.timeline-item::after,
+.timeline-item:first-child::before {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  content: "";
+  transform-origin: left;
+}
+
+.hero-intro::before,
+.education-record::before,
+.course-field::before,
+.skills-field::before,
+.timeline-item:first-child::before {
+  top: 0;
+}
+
+.email-link::after,
+.timeline-item::after {
+  bottom: 0;
+}
+
+.course-field::before,
+.skills-field::before,
+.timeline-item::after {
+  background: var(--line);
+}
+
+.js .hero-intro::before,
+.js .education-record::before,
+.js .course-field::before,
+.js .skills-field::before,
+.js .email-link::after,
+.js .timeline-item::after,
+.js .timeline-item:first-child::before {
+  transform: scaleX(0);
+  transition:
+    transform 1600ms var(--ease-long) 150ms,
+    background-color 300ms ease;
+}
+
+.js .hero-intro.is-visible::before,
+.js .education-record.is-visible::before,
+.js .course-field.is-visible::before,
+.js .skills-field.is-visible::before,
+.js .email-link.is-visible::after,
+.js .timeline-item.is-visible::after,
+.js .timeline-item.is-visible:first-child::before {
+  transform: none;
+}
+
+/* Parts that follow one another inside a block */
+.js .section-heading .section-number,
+.js .section-heading .eyebrow,
+.js .education-lead .section-number,
+.js .education-lead .eyebrow,
+.js .timeline-meta > span,
+.js .timeline-main > *,
+.js .skills-field li {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition:
+    opacity 800ms var(--ease) var(--step, 0ms),
+    translate 1000ms var(--ease-long) var(--step, 0ms),
+    color 250ms ease;
+}
+
+.js .section-heading .eyebrow,
+.js .education-lead .eyebrow,
+.js .timeline-meta > span + span {
+  --step: 90ms;
+}
+
+.js .timeline-main > h3 {
+  --step: 120ms;
+}
+
+.js .timeline-main > p {
+  --step: 210ms;
+}
+
+.js .timeline-main > a {
+  --step: 280ms;
+}
+
+.js .skills-field li {
+  --step: calc(200ms + var(--i, 0) * 35ms);
+}
+
+.js .timeline-item .timeline-toggle {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 700ms var(--ease) 260ms,
+    scale 900ms var(--ease-long) 260ms,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 500ms var(--ease);
+}
+
+.js .is-visible .section-number,
+.js .is-visible .eyebrow,
+.js .is-visible .timeline-meta > span,
+.js .is-visible .timeline-main > *,
+.js .skills-field.is-visible li {
+  opacity: 1;
+  translate: none;
+}
+
+.js .timeline-item.is-visible .timeline-toggle {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Details arrive one line after another */
+.js .timeline-details {
+  transition: grid-template-rows 700ms var(--ease-long);
+}
+
+.js .timeline-details li {
+  opacity: 0;
+  translate: 0 0.9rem;
+  transition:
+    opacity 200ms ease,
+    translate 200ms ease;
+}
+
+.js .timeline-details li::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.js .timeline-item.is-visible.is-open .timeline-details li {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 700ms var(--ease) calc(140ms + var(--i, 0) * 80ms),
+    translate 900ms var(--ease-long) calc(140ms + var(--i, 0) * 80ms);
+}
+
+.js .timeline-item.is-visible.is-open .timeline-details li::before {
+  transform: none;
+  transition: transform 700ms var(--ease-long) calc(320ms + var(--i, 0) * 80ms);
+}
+
+.timeline-main,
+.timeline-meta {
+  transition:
+    transform 700ms var(--ease-long),
+    opacity 450ms ease;
+}
+
+/* University marks wipe in */
+.js .university-identity img {
+  clip-path: inset(100% 0 0);
+  transition:
+    clip-path 1200ms var(--ease-long) 350ms,
+    filter 250ms ease,
+    transform 700ms var(--ease-long);
+}
+
+.js .is-visible .university-identity img {
+  clip-path: inset(0);
+}
+
+/* The introduction darkens as it is read */
+.word {
+  transition: color 500ms ease;
+}
+
+.word.is-lit {
+  color: var(--ink);
+}
+
+/* Orbit */
+.hero-orbit {
+  transform: perspective(60rem)
+    translate3d(calc(var(--lean-x, 0) * -0.9rem), calc(var(--lean-y, 0) * -0.9rem), 0)
+    rotateX(calc(var(--lean-y, 0) * -9deg)) rotateY(calc(var(--lean-x, 0) * 9deg));
+}
+
+.js .orbit-ring {
+  animation: ring-in 1800ms var(--ease-long) both;
+}
+
+.js .orbit-ring::before {
+  animation: draw-x 1600ms var(--ease-long) 500ms both;
+}
+
+.js .orbit-ring::after {
+  animation: draw-y 1600ms var(--ease-long) 650ms both;
+}
+
+.js .orbit-inner,
+.js .orbit-dot,
+.js .orbit-label {
+  --spin: none;
+  animation:
+    fade-in 1200ms ease 900ms both,
+    var(--spin);
+}
+
+.js .orbit-inner {
+  --spin: orbit-inner 28s linear infinite reverse;
+}
+
+.js .orbit-dot {
+  --spin: orbit 16s linear infinite;
+}
+
+@keyframes ring-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    rotate: -35deg;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Theme opens as a circle from its button; language cross-fades */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+html[data-transition="theme"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-transition="theme"]::view-transition-new(root) {
+  animation: theme-open 900ms var(--ease) both;
+}
+
+html[data-transition="language"]::view-transition-old(root) {
+  animation: language-out 220ms ease both;
+}
+
+html[data-transition="language"]::view-transition-new(root) {
+  animation: language-in 600ms var(--ease) 120ms both;
+}
+
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+@keyframes language-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes language-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
 }
 
 @media (min-width: 48rem) {
-  .site-header {
-    grid-template-columns: 1fr auto 1fr;
+  .hero-title-wrap {
+    transform: translateY(calc(var(--hero-progress, 0) * 9rem));
   }
 
-  .nav-links {
-    display: flex;
-    gap: clamp(1.5rem, 3vw, 3.5rem);
+  .hero-intro {
+    translate: 0 calc(var(--hero-progress, 0) * 4rem);
   }
 
-  .nav-links a {
-    position: relative;
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    color: var(--muted);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    transition: color 220ms ease;
+  .hero-main {
+    opacity: calc(1 - var(--hero-progress, 0) * 0.8);
   }
 
-  .nav-links a::after {
-    position: absolute;
-    bottom: 0.45rem;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    content: "";
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 300ms var(--ease);
+  .hero-orbit {
+    translate: 0 calc(var(--hero-progress, 0) * -5rem);
   }
+}
 
-  .nav-links a:hover,
-  .nav-links a.is-current {
-    color: var(--ink);
-  }
-
-  .nav-links a:hover::after,
-  .nav-links a.is-current::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
+@media (min-width: 48rem) {
   .header-actions {
     justify-self: end;
   }
@@ -1015,6 +1374,10 @@ footer {
     grid-template-columns: 1fr 1.15fr;
   }
 
+  .education-lead {
+    align-self: start;
+  }
+
   .education-record {
     grid-template-columns: 7rem 1fr;
   }
@@ -1044,6 +1407,60 @@ footer {
   }
 }
 
+/* The education heading stays beside its records while they scroll past. */
+@media (min-width: 48rem) and (min-height: 40rem) {
+  .education-lead {
+    position: sticky;
+    top: clamp(4rem, 12vh, 8rem);
+  }
+}
+
+@media (min-width: 60rem) {
+  .site-header {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+  }
+
+  .nav-links a {
+    position: relative;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    transition: color 220ms ease;
+  }
+
+  .nav-links a::after {
+    position: absolute;
+    bottom: 0.45rem;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    content: "";
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms var(--ease);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.is-current {
+    color: var(--ink);
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.is-current::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
 @media (min-width: 75rem) {
   .hero-title {
     max-width: none;
@@ -1051,7 +1468,7 @@ footer {
     gap: 0.1em;
   }
 
-  .hero-title span:last-child {
+  .hero-title > span:last-child {
     align-self: auto;
   }
 
@@ -1062,11 +1479,92 @@ footer {
   .email-break {
     display: none;
   }
+
+  .email-link {
+    font-size: min(4.2vw, 3.6rem);
+  }
 }
 
 @media (hover: hover) {
+  .timeline-main {
+    cursor: pointer;
+  }
+
+  .timeline-item:hover .timeline-main {
+    transform: translateX(0.75rem);
+  }
+
   .timeline-item:hover .timeline-toggle {
     border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .js .timeline-item.is-visible:hover::after {
+    background: var(--ink);
+  }
+
+  /* The title under the pointer keeps full strength, its neighbours step back. */
+  .timeline:has(.timeline-item:hover) .timeline-item:not(:hover) :is(.timeline-main, .timeline-meta) {
+    opacity: 0.45;
+  }
+
+  .skills-field li:hover {
+    color: var(--signal);
+  }
+
+  .js .is-visible .university-identity:hover img {
+    transform: scale(1.06);
+  }
+
+  .js .email-link.is-visible:hover::after {
+    animation: line-again 1100ms var(--ease-long);
+  }
+
+  .download-link,
+  .plain-link {
+    position: relative;
+  }
+
+  .download-link::after,
+  .plain-link::after {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 700ms var(--ease-long);
+  }
+
+  .download-link:hover::after,
+  .plain-link:hover::after {
+    transform: none;
+    transform-origin: left;
+  }
+
+  .download-link:hover span:last-child {
+    animation: arrow-drop 700ms var(--ease);
+  }
+}
+
+@keyframes line-again {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes arrow-drop {
+  45% {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+  46% {
+    opacity: 0;
+    transform: translateY(-0.9rem);
   }
 }
 
@@ -1082,5 +1580,7 @@ footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
   }
 }
